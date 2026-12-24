@@ -1,0 +1,4 @@
+# Preserve bundled HTML, input scripts and SDK bytes on all platforms.
+* -text
+*.dll binary
+*.png binary
