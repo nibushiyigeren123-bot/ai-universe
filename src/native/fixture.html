@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>AI 宇宙 · 宿主测试页</title>
+<style>body { background:#13243b;color:white;font:32px sans-serif } canvas { position:absolute;top:200px;left:40px }</style>
+<div id="hud">AI 宇宙 · 宿主测试页</div><canvas id="space"></canvas><canvas id="overlay"></canvas><input type="file" accept=".json">
+<script>
+let s = JSON.parse(localStorage.getItem("fixture") || 'null') || {seed:Math.ceil(Math.random()*10000000),t:0,nodes:[{}]};
+let v = {scope:-1,focus:"",paused:false,storage:"localStorage"};
+const ctx = space.getContext("webgl2");ctx.clearColor(.2,.4,.8,1);ctx.clear(ctx.COLOR_BUFFER_BIT);
+overlay.getContext("2d").fillText("WebView2", 10, 25)
+function draw(){hud.textContent = document.title+" · "+(v.focus === "doubao" ? "豆包" : "总览")+" · "+s.t+" 秒"}
+window.universe = {getState:()=>s,getView:()=>v,cmd(n,x){if(n==="pause")v.paused=!v.paused;else v[n]=x;draw()},save(){localStorage.setItem("fixture", JSON.stringify(s))}};
+setInterval(()=>{if(!v.paused){s.t++;draw()}}, 1000);draw();
+</script>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark">
+<title>AI 宇宙 · 平行宇宙实验</title><link rel="icon" href="data:,">
+<style>/* SHEET */</style>
+</head>
+<body>
+<header>
+  <h1><svg viewBox="0 0 44 38" aria-hidden="true" fill="none" stroke-width="1.55">
+   <ellipse cx="22" cy="19" rx="20" ry="9" transform="rotate(-37 22 19)" stroke="#86eaff"/>
+   <ellipse cx="22" cy="19" rx="20" ry="9" transform="rotate(37 22 19)" stroke="#ffbf82"/>
+   <circle r="5" cx="22" cy="19" fill="#e1f5ff"/><circle r="3" cx="35" cy="6.2" fill="#85e9ff"/><circle r="3" cx="35" cy="31.8" fill="#ffbf82"/>
+  </svg>平行宇宙</h1>
+  <nav aria-label="同步镜头"><button data-view="focus">跟踪</button><button data-view="0">英伟达</button><button data-view="1">蓝移</button><button data-view="2">赤螺</button><button data-view="3">极昼</button><button data-view="-1">星际全景</button></nav>
+  <div class="tools">
+   <button id="import" title="导入 AI 宇宙存档，作为两个宇宙的共同起点">导入起点</button>
+   <button id="reset" title="退回这次实验的共同起点"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3.5 10A9 9 0 1 1 5 18"/></svg>重来</button>
+   <button id="info" aria-label="实验说明" title="实验说明">?</button>
+  </div>
+  <input type="file" accept=".json,application/json" hidden>
+</header>
+<main>
+  <article class="left"></article><article class="right"></article>
+</main>
+<template id="window">
+  <section class="port"><canvas class="view" aria-label="三维星空"></canvas><canvas class="ink" aria-hidden="true"></canvas></section>
+  <div class="cap"><h2></h2><button class="take"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>导出</button></div>
+  <div class="details">
+    <div class="target"><b></b><span></span></div>
+    <div class="meters">
+      <div>研发 <strong class="progress"></strong><i><u></u></i></div>
+      <div>能量 <strong class="energy"></strong><i><u></u></i></div>
+      <div>累计新生 <strong class="births"></strong></div>
+      <div>发布 <strong class="versions"></strong></div>
+    </div>
+    <p class="latest"></p>
+  </div>
+</template>
+<footer>
+ <div class="signal">
+   <span class="pair">同一起点</span><span class="note" role="status">载入两片宇宙…</span><button class="jump" hidden>对照新星</button>
+ </div>
+ <div class="console">
+  <div class="clock"><time title="两个宇宙共同经历的模拟时长">+00:00</time><button id="play" aria-label="播放" title="播放或暂停（空格）">▶</button><div class="speeds"><button data-rate="1">1×</button><button data-rate="4">4×</button><button data-rate="16">16×</button><button data-rate="64">64×</button></div><button id="step" title="推进 60 个模拟秒后暂停">+60 秒</button></div>
+  <div class="interact">
+    <select aria-label="选择两边要对照的星体" title="选择两边要对照的星体"></select>
+    <button data-act="pulse">补算力</button><button data-act="open">让 B 开源</button><button data-act="seed">播种</button>
+  </div>
+ </div>
+</footer>
+<dialog>
+ <h3>如果只改变一个决定</h3>
+ <p>两个宇宙都从同一份存档出发。A 自己运行，下面三个按钮只会影响 B。什么都不改，按空格让它们一起走，两边会保持一致。</p>
+ <p>试着点「让 B 开源」。传输结束后会跟到接收方，随后留意同一编号诞生的不同星体。点「+60 秒」能快进一分钟并暂停。</p>
+ <p>换观测目标可以用下拉菜单，也可以点星体。拖动和滚轮会同步控制两个镜头。按 V 切换俯视、侧视和斜视，按 O 显示或隐藏两边的轨道线。编号表示出生顺序，代数取决于亲代。</p>
+ <p>干预可能改变资源分配和之后的随机序列。单次结果只代表这一轮模拟。模型在本机运行，未连接外部 AI 服务。</p>
+ <p>实验不自动保存。两侧的「导出」会分别生成独立进度，可在《AI 宇宙》里继续。导入或重来前请先保存想留下的分支。</p>
+ <div><button id="demo">回到片尾起点</button><button id="ok">继续实验</button></div>
+</dialog>
+<div id="start">正在展开平行宇宙…</div><output hidden></output>
+<!-- RUNTIME -->
+</body></html>
